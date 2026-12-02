@@ -62,4 +62,32 @@ class CategoryProduct extends Controller
         Session::put('message', 'Kích hoạt danh mục sản phẩm thành công');
         return Redirect::to('all-category-product');
     }
+    public function edit_category_product($category_product_id)
+{
+    $this->AuthLogin();
+    $edit_category_product = DB::table('tbl_category_product')->where('category_id', $category_product_id)->get();
+    return view('admin.edit_category_product')->with('edit_category_product', $edit_category_product);
+}
+
+public function update_category_product(Request $request, $category_product_id)
+{
+    $this->AuthLogin();
+    $data = array();
+    $data['category_name'] = $request->category_product_name;
+    $data['meta_keywords'] = $request->category_product_keywords;
+    $data['slug_category_product'] = $request->slug_category_product;
+    $data['category_desc'] = $request->category_product_desc;
+
+    DB::table('tbl_category_product')->where('category_id', $category_product_id)->update($data);
+    Session::put('message', 'Cập nhật danh mục sản phẩm thành công');
+    return Redirect::to('all-category-product');
+}
+
+public function delete_category_product($category_product_id)
+{
+    $this->AuthLogin();
+    DB::table('tbl_category_product')->where('category_id', $category_product_id)->delete();
+    Session::put('message', 'Xóa danh mục sản phẩm thành công');
+    return Redirect::to('all-category-product');
+}
 }

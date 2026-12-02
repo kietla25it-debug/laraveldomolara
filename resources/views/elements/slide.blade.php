@@ -2,12 +2,13 @@
 <div class="container-fluid mb-5">
     <div class="row border-top px-xl-5">
         <div class="col-lg-3 d-none d-lg-block">
+            <!-- Danh mục sản phẩm -->
             <a class="btn shadow-none d-flex align-items-center justify-content-between bg-primary text-white w-100" data-toggle="collapse" href="#navbar-vertical" style="height: 65px; margin-top: -1px; padding: 0 30px;">
                 <h6 class="m-0">Categories</h6>
                 <i class="fa fa-angle-down text-dark"></i>
             </a>
-            <nav class="collapse show navbar navbar-vertical navbar-light align-items-start p-0 border border-top-0 border-bottom-0" id="navbar-vertical">
-                <div class="navbar-nav w-100 overflow-hidden" style="height: 410px">
+            <nav class="collapse show navbar navbar-vertical navbar-light align-items-start p-0 border border-top-0" id="navbar-vertical">
+                <div class="navbar-nav w-100 overflow-hidden">
                     @if(isset($category))
                         @foreach($category as $key => $cate)
                             <a href="{{ URL::to('/danh-muc-san-pham/'.$cate->slug_category_product) }}" class="nav-item nav-link">
@@ -17,7 +18,27 @@
                     @endif
                 </div>
             </nav>
+
+            <!-- Thương hiệu sản phẩm -->
+            <div class="mt-3">
+                <a class="btn shadow-none d-flex align-items-center justify-content-between bg-primary text-white w-100" data-toggle="collapse" href="#navbar-brand" style="height: 50px; padding: 0 30px;">
+                    <h6 class="m-0">Thương hiệu</h6>
+                    <i class="fa fa-angle-down text-dark"></i>
+                </a>
+                <nav class="collapse show navbar navbar-vertical navbar-light align-items-start p-0 border border-top-0" id="navbar-brand">
+                    <div class="navbar-nav w-100 overflow-hidden">
+                        @if(isset($brand))
+                            @foreach($brand as $key => $br)
+                                <a href="{{ URL::to('/thuong-hieu-san-pham/'.$br->brand_slug) }}" class="nav-item nav-link">
+                                    {{ $br->brand_name }}
+                                </a>
+                            @endforeach
+                        @endif
+                    </div>
+                </nav>
+            </div>
         </div>
+        
         <div class="col-lg-9">
             <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0">
                 <a href="{{ URL::to('/trang-chu') }}" class="text-decoration-none d-block d-lg-none">

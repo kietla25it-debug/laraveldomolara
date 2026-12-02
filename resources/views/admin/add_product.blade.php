@@ -22,6 +22,10 @@
                             <input type="text" name="product_name" class="form-control" placeholder="Tên sản phẩm" required>
                         </div>
                         <div class="form-group">
+                            <label>Slug</label>
+                            <input type="text" name="product_slug" class="form-control" placeholder="Ví dụ: laptop-dell-xps" required>
+                        </div>
+                        <div class="form-group">
                             <label>Giá sản phẩm</label>
                             <input type="text" name="product_price" class="form-control" placeholder="Ví dụ: 15000000" required>
                         </div>
@@ -31,17 +35,25 @@
                         </div>
                         <div class="form-group">
                             <label>Mô tả sản phẩm</label>
-                            <textarea style="resize: none" rows="4" class="form-control" name="product_desc" placeholder="Mô tả sản phẩm" required></textarea>
+                            <textarea style="resize: none" rows="4" class="form-control" name="product_desc" id="ckeditor1" placeholder="Mô tả sản phẩm"></textarea>
                         </div>
                         <div class="form-group">
                             <label>Nội dung sản phẩm</label>
-                            <textarea style="resize: none" rows="4" class="form-control" name="product_content" placeholder="Nội dung sản phẩm" required></textarea>
+                            <textarea style="resize: none" rows="4" class="form-control" name="product_content" id="ckeditor2" placeholder="Nội dung sản phẩm"></textarea>
                         </div>
                         <div class="form-group">
                             <label>Danh mục sản phẩm</label>
                             <select name="product_cate" class="form-control input-sm m-bot15">
                                 @foreach($cate_product as $key => $cate)
                                     <option value="{{ $cate->category_id }}">{{ $cate->category_name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Thương hiệu</label>
+                            <select name="product_brand" class="form-control input-sm m-bot15">
+                                @foreach($brand_product as $key => $brand)
+                                    <option value="{{ $brand->brand_id }}">{{ $brand->brand_name }}</option>
                                 @endforeach
                             </select>
                         </div>

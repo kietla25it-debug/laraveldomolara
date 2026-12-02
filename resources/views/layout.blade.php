@@ -33,6 +33,15 @@
     <script src="{{ asset('public/frontend/mail/jqBootstrapValidation.min.js') }}"></script>
     <script src="{{ asset('public/frontend/mail/contact.js') }}"></script>
     <script src="{{ asset('public/frontend/js/main.js') }}"></script>
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+    if (document.getElementById('ckeditor1')) {
+        CKEDITOR.replace('ckeditor1');
+    }
+    if (document.getElementById('ckeditor2')) {
+        CKEDITOR.replace('ckeditor2');
+    }
+</script>
 </body>
 
 </html>
